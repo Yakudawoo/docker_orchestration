@@ -1,0 +1,9 @@
+numpy==1.26.4
+pandas
+# préciser éventuellement les versions pour certains 
+# paquets moins stables, par exemple :
+matplotlib>=3.5.0
+scikit-learn==1.3.2
+# Certaines versions de scikit-learn nécessitent une version spécifique de NumPy (même ABI).
+# Sinon → crash immédiat au chargement de sklearn.
+joblib
