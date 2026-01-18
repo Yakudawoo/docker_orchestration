@@ -1,3 +1,5 @@
+docker build --no-cache -t dafs_ft_16
+
 docker run -it -p 8888:8888 \
   -v "$(pwd):/opt/notebooks" \
   -v /var/run/docker.sock:/var/run/docker.sock \
