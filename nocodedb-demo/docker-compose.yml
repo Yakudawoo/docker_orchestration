@@ -1,0 +1,36 @@
+services:
+  postgres:
+    
+    image: postgres:latest
+    #container_name:postgresql
+    # version 15 -> volumes : postgres_data:/var/lib/postgresql/data:rw
+    # version 16 -> volumes : postgres_data:/var/lib/postgresql/data:rw
+
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: root_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    restart: always
+
+  no_codb:
+    image: nocodb/nocodb:latest
+    #
+    ports:
+      - "8080:8080"
+    environment:
+      NC_DATABASE_URL: "pg://postgres:5432?u=postgres&p=postgres&d=root_db"
+    depends_on:
+      - postgres
+    volumes:
+      - nc_data:/usr/app/data
+    restart: always
+
+volumes:
+  postgres_data:
+  nc_data:
+
+#http://localhost:8080
